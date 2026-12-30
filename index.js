@@ -6,12 +6,13 @@ const PORT = 3000;
 
 const logger = require("./middleware/logger");
 
+const avengerRoutes =
+    require("./routes/avengerRoutes");
+    
 app.use(express.json());
 
 app.use(logger);
 
-const avengerRoutes =
-    require("./routes/avengerRoutes");
 
 app.use("/api/avengers", avengerRoutes);
 

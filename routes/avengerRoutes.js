@@ -84,5 +84,80 @@ router.get("/:id", (req, res) => {
 });
 
 
+//Post Method to recruite new Avengers:
+
+router.post("/", (req, res) => {
+
+    const { name, power, status } = req.body;
+
+    // Validate incoming data
+    if (!name || power === undefined || !status) {
+        return res.status(400).json({
+            message: "All fields are required"
+        });
+    }
+
+    // Generate new unique ID
+    const newId = Math.max(...avengers.map(a => a.id)) + 1;
+
+    const newAvenger = {
+        id: newId,
+        name,
+        power,
+        status
+    };
+
+    //Add Avenger to the dataset
+    avengers.push(newAvenger);
+
+    res.status(201).json({
+        message: "Avenger recruited successfully",
+        avenger: newAvenger
+    });
+});
+
+
+//Put Request to Replace existing Avengers Data:
+
+router.put("/:id", (req, res) => {
+
+    const id = Number(req.params.id);
+
+    // Find Avenger
+    const index = avengers.findIndex(a => a.id === id);
+
+    if (index === -1) {
+        return res.status(404).json({
+            message: "Avenger not found"
+        });
+    }
+
+    const { name, power, status } = req.body;
+
+    // Validate request body
+    if (
+        !name ||
+        power === undefined ||
+        !status
+    ) {
+        return res.status(400).json({
+            message: "All fields are required"
+        });
+    }
+
+    // Replace existing Avenger
+    avengers[index] = {
+        id,
+        name,
+        power,
+        status
+    };
+
+    res.status(200).json({
+        message: "Avenger details replaced successfully",
+        avenger: avengers[index]
+    });
+});
+
 
 module.exports = router;
